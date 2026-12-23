@@ -1,0 +1,1 @@
+<% if $Heading %><h2>$Heading</h2><% end_if %><% loop $Entries %><div class="e"><span class="p">$Place</span><br><b>$Name</b>, $Street<br>$Contact<br>$Places<% if $Short %> $Short<% end_if %><% if $IsHostOnly %> NG<% end_if %><% if $Notes %>, $Notes<% end_if %> ($Number)</div><% end_loop %>

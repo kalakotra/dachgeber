@@ -1,0 +1,66 @@
+.form-control, .form-select { min-height: 48px; }
+.form-select { background-color: #fff; }
+.form-check { margin-bottom: .125rem; padding-top: .5rem; padding-bottom: .5rem; }
+.form-check-input { margin-top: .15em; }
+.dg-field { margin-bottom: 0; + .dg-field, + .btn { margin-top: 1.25rem; } }
+.dg-group { margin-top: 2rem; + .dg-field { margin-top: 1.25rem; } }
+.dg-narrow-field { max-width: 320px; margin-top: .75rem; }
+.dg-error { color: $danger; font-weight: 600; margin: .375rem 0 0; }
+.alert-danger { --bs-alert-color: #{$dg-ink}; --bs-alert-link-color: #{$dg-ink}; a { color: $dg-ink; } }
+.dg-more { margin-top: 1rem; summary { color: $primary; } }
+.dg-form-wide { max-width: 860px; > section { padding-bottom: 3rem; } }
+
+.dg-steps {
+  &__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 3rem;
+    &[hidden] { display: none; }
+    li { flex: 1 1 130px; }
+    button { width: 100%; min-height: 48px; font-weight: 700; text-align: left; border: 0; border-top: 6px solid #b9c9c0; background: none; color: $dg-muted; padding: .5rem 0; }
+    .is-done button, .is-current button { border-color: $primary; }
+    .is-current button { color: $dg-deep; }
+    button:disabled { cursor: default; }
+  }
+  // Without JavaScript all steps stand below each other.
+  &:not(.is-enhanced) [data-step] + [data-step] { margin-top: 3.5rem; }
+  h2:focus { outline: 0; }
+  // Same look before the script has run, so nothing jumps (class set in Page.ss, removed if the script fails).
+  .js &[data-start='1']:not(.is-enhanced) {
+    [data-step] ~ [data-step], [data-adfc-only], [data-submit] { display: none; }
+    [data-steps-nav] { display: flex; }
+    [data-next] { display: inline-flex; }
+    .dg-summary { display: block; min-height: 15.5rem; }
+  }
+  &__buttons { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.5rem; .btn[hidden] { display: none; } .btn-outline-primary { min-height: 54px; } }
+}
+
+.dg-summary {
+  background: $dg-deep;
+  color: #fff;
+  padding: 1.75rem;
+  .dg-h3 { color: #fff; }
+  dl { margin: 0; }
+  dl > div { display: flex; justify-content: space-between; gap: 1.25rem; padding: .625rem 0; border-bottom: 1px solid #5e8a76; }
+  dt { font-weight: 400; }
+  dd { margin: 0; font-weight: 700; white-space: nowrap; }
+  &__total { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin: 1.125rem 0 0; font-weight: 700; strong { font-size: 2.375rem; font-weight: 900; line-height: 1; color: $dg-lamp; white-space: nowrap; } }
+}
+
+.dg-review { margin: 0 0 1.75rem; &[hidden] { display: none; } > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1rem; padding: .5rem 0; border-bottom: 1px solid #b9c9c0; } dd { margin: 0; overflow-wrap: anywhere; } }
+.dg-pin-map { height: 320px; border: 2px solid $dg-line; }
+
+// silverstripe/userforms markup in Bootstrap clothes.
+.dg-userform {
+  max-width: 640px;
+  .field { margin-bottom: 1.25rem; }
+  label { @extend .form-label; }
+  input[type='text']:not(.visually-hidden), input[type='email'], textarea { @extend .form-control; }
+  .btn-toolbar input[type='submit'] { @extend .btn, .btn-primary; }
+  .btn-toolbar input[type='reset'], .step-navigation .step-button-prev, .step-navigation .step-button-next { display: none; }
+  .step-navigation { list-style: none; padding: 0; }
+  .error, span.error, .message.validation, .message.required { color: $danger; font-weight: 600; }
+}

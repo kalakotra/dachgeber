@@ -1,0 +1,56 @@
+.dg-space-sm { padding: 2rem 0; }
+.dg-space-md { padding: clamp(3.5rem, 8vw, 7rem) 0; }
+.dg-space-lg { padding: clamp(4rem, 9vw, 8rem) 0; }
+.element { position: relative; }
+.dg-section-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
+.breadcrumb + .element, nav + .element:not(.elementhero) { padding-top: 2rem; }
+
+.dg-hero {
+  &__title { font-size: clamp(2.375rem, 5vw, 4rem); line-height: 1; margin: 0; }
+  &__lead { font-size: clamp(1.125rem, 1.6vw, 1.375rem); line-height: 1.5; max-width: 56ch; margin: 1.5rem 0 0; }
+  &--compact { padding: 2rem 0 3rem; }
+
+  &--home {
+    position: relative;
+    overflow: hidden;
+    background: $dg-sky;
+    padding: clamp(2.5rem, 6vw, 5.25rem) 0 266px;
+    .container { position: relative; z-index: 1; }
+    .dg-hero__title { max-width: 15ch; font-size: clamp(2.5rem, 6.4vw, 5.75rem); }
+    .dg-textlink { color: $dg-deep; }
+    @include media-breakpoint-up(md) { padding-bottom: 400px; }
+  }
+}
+.dg-scene { position: absolute; left: 0; bottom: 0; width: 100%; height: 230px; display: block; @include media-breakpoint-up(md) { height: 400px; } }
+
+.dg-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; list-style: none; padding: 0; margin: 2rem 0 0; }
+.dg-prose .dg-cta { margin-top: 1.75rem; }
+
+.dg-step {
+  height: 100%;
+  border-top: 6px solid $primary;
+  padding-top: 1.25rem;
+  &__number { display: block; font-weight: 900; font-size: 2.5rem; line-height: 1; color: $primary; margin-bottom: .75rem; }
+}
+
+.dg-region-map {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  margin: 0 auto;
+  &__land { fill: #fff; stroke: $primary; stroke-width: 2.5; stroke-linejoin: round; }
+  circle { fill: $primary; }
+  text { fill: #fff; font-weight: 700; font-size: 19px; text-anchor: middle; }
+}
+.dg-region-list { max-width: 560px; margin: 1rem auto 0; ul { columns: 2; margin: .5rem 0 0; } @include media-breakpoint-down(sm) { ul { columns: 1; } } }
+
+.dg-fees {
+  margin: 0 0 1.25rem;
+  > div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .25rem 1.5rem; padding: 1.125rem 0; border-bottom: 1px solid #5e8a76; }
+  dt { font-size: 1.375rem; }
+  dd { margin: 0; font-weight: 900; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1; color: $dg-lamp; white-space: nowrap; }
+}
+
+summary { cursor: pointer; font-weight: 700; padding: .625rem 0; min-height: 44px; }
+.dg-faq { border-bottom: 2px solid $primary; padding: .5rem 0; summary { font-size: 1.25rem; } .dg-prose { padding-bottom: .75rem; } }

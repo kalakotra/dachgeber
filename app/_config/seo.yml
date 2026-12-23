@@ -1,0 +1,18 @@
+---
+Name: app-seo
+---
+SilverStripe\CMS\Model\SiteTree:
+  create_default_pages: false
+
+SilverStripe\Control\Email\Email:
+  # Sender of all mails and fallback recipient of the contact form.
+  admin_email: 'kontakt@dachgeber.info'
+
+SilverStripe\UserForms\Control\UserDefinedFormController:
+  block_default_userforms_css: true
+  extensions:
+    - App\Extensions\ContactRecipientExtension
+
+SilverStripe\Core\Injector\Injector:
+  DorsetDigital\SchemaManager\Extension\SchemaControllerExtension:
+    class: App\Extensions\SchemaControllerExtension

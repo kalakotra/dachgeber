@@ -1,0 +1,69 @@
+.dg-portal-nav {
+  border-top: 1px solid #b9c9c0;
+  border-bottom: 2px solid $primary;
+  ul { display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
+  a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; color: $dg-ink; text-decoration: none; &:hover { color: $primary; } }
+  [aria-current] { color: $primary; box-shadow: inset 0 -4px 0 $primary; }
+}
+
+.dg-h1-portal { font-weight: 900; font-size: 2.25rem; line-height: 1.05; margin-bottom: 1.25rem; }
+
+.dg-portal-map {
+  display: grid;
+  @include media-breakpoint-up(lg) { grid-template-columns: minmax(380px, 1fr) minmax(0, 2.1fr); }
+  &__list { padding: 1.75rem var(--bs-gutter-x, 1.5rem) 2.5rem; padding-inline: clamp(.75rem, 3vw, 2.5rem); }
+  &__map { position: relative; min-height: 460px; background: #edf1e6; @include media-breakpoint-down(lg) { order: -1; } @include media-breakpoint-up(lg) { position: sticky; top: 0; height: calc(100vh - 9rem); max-height: 960px; } }
+}
+.dg-map-canvas { position: absolute; inset: 0; z-index: 0; }
+.dg-map-consent { position: absolute; inset: 0; margin: auto; width: min(420px, calc(100% - 2rem)); height: fit-content; background: #fff; border: 2px solid $dg-deep; padding: 1.5rem; z-index: 2; &[hidden] { display: none; } }
+
+.dg-count { font-weight: 700; margin: 1.25rem 0 .5rem; padding-top: 1rem; border-top: 2px solid $primary; }
+.dg-results {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  li { border-bottom: 1px solid #b9c9c0; }
+  a { display: grid; grid-template-columns: 1fr auto; gap: 0 1rem; padding: .75rem; color: $dg-ink; text-decoration: none; &:hover, &[aria-current] { background: $dg-mint; } }
+  &__beds { grid-column: 1 / -1; }
+}
+.dg-pager { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 1rem; a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; } }
+
+.dg-card {
+  position: absolute;
+  z-index: 3;
+  left: 1.25rem;
+  bottom: 2.25rem;
+  width: min(430px, calc(100% - 2.5rem));
+  max-height: calc(100% - 3.5rem);
+  overflow: auto;
+  background: #fff;
+  border: 2px solid $dg-deep;
+  padding: 1.25rem 1.5rem 1.5rem;
+  &[hidden] { display: none; }
+  &__name { font-size: 1.5rem; font-weight: 900; margin: 0 2.5rem .25rem 0; }
+  &__close { position: absolute; top: .5rem; right: .5rem; }
+  &__contact { display: flex; flex-wrap: wrap; gap: .625rem; list-style: none; padding: 0; margin: 1rem 0 0; }
+  &__note { font-size: 1rem; margin: .875rem 0 0; }
+}
+
+.dg-downloads { list-style: none; padding: 0; margin: 0 0 1.5rem; li { padding: .75rem 0; border-bottom: 1px solid #b9c9c0; } a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; font-size: 1.25rem; } span { display: block; } }
+
+// Leaflet, loaded with the map
+.leaflet-container { font: inherit; font-size: .9375rem; }
+.leaflet-container .leaflet-control-attribution a { color: $primary; text-decoration: underline; }
+.leaflet-container .leaflet-control-zoom a { color: $dg-deep; }
+.leaflet-touch .leaflet-bar a, .leaflet-bar a { width: 44px; height: 44px; line-height: 44px; font-size: 1.5rem; }
+.dg-pin { background: none; border: 0; svg { display: block; } &.is-current { z-index: 1000 !important; } }
+.leaflet-marker-icon.dg-cluster { display: grid; place-items: center; border-radius: 50%; background: $primary; color: #fff; font-weight: 700; border: 3px solid #fff; }
+
+.dg-login {
+  background: $dg-sky;
+  main { width: min(480px, calc(100% - 1.5rem)); margin: 0 auto; padding: 3rem 0; }
+  &__logo { display: inline-flex; margin-bottom: 1.5rem; }
+  &__box { background: #fff; padding: 1.75rem; }
+  input[type='password'] { @extend .form-control; }
+  .field.checkbox { display: flex; gap: .625rem; align-items: center; min-height: 44px; label { margin: 0; font-weight: 400; } input { width: 1.375rem; height: 1.375rem; accent-color: $primary; } }
+  .btn-toolbar { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; }
+  .btn-toolbar input[type='submit'], .btn-toolbar button { @extend .btn, .btn-primary; }
+  .btn-toolbar a { display: inline-flex; align-items: center; min-height: 44px; }
+}

@@ -1,0 +1,61 @@
+---
+Name: app-elemental
+After:
+  - '#youwilllikeit-elements'
+  - '#youwilllikeit-elements-schema'
+---
+Page:
+  extensions:
+    - DNADesign\Elemental\Extensions\ElementalPageExtension
+    - App\Extensions\PageSchemaExtension
+  allowed_elements:
+    - YouWillLikeIT\Elements\Elements\ElementHero
+    - YouWillLikeIT\Elements\Elements\ElementTextMedia
+    - YouWillLikeIT\Elements\Elements\ElementFeatureGrid
+    - YouWillLikeIT\Elements\Elements\ElementFaq
+    - App\Elements\ElementRegionMap
+    - App\Elements\ElementFeeTable
+    - DNADesign\ElementalUserForms\Model\ElementForm
+
+DNADesign\Elemental\Extensions\ElementalPageExtension:
+  ignored_classes:
+    - App\Pages\LegalPage
+    - App\Pages\RegistrationPage
+    - App\Pages\AccessPage
+    - App\Pages\ResignationPage
+    - App\Pages\PortalPage
+    - SilverStripe\ErrorPage\ErrorPage
+
+DNADesign\ElementalUserForms\Model\ElementForm:
+  extensions:
+    - App\Extensions\Elements\FormHeadingExtension
+YouWillLikeIT\Elements\Elements\ElementHero:
+  heading_levels: ['h1']
+  extensions:
+    - App\Extensions\Elements\HeroExtension
+YouWillLikeIT\Elements\Elements\ElementTextMedia:
+  extensions:
+    - App\Extensions\Elements\TextMediaExtension
+YouWillLikeIT\Elements\Elements\ElementFeatureGrid:
+  extensions:
+    - App\Extensions\Elements\FeatureGridExtension
+
+DNADesign\Elemental\Models\BaseElement:
+  extensions:
+    - YouWillLikeIT\Elements\Extensions\SectionStyleExtension
+    - App\Extensions\Elements\AnchorExtension
+
+YouWillLikeIT\Elements\Extensions\SectionStyleExtension:
+  background_classes:
+    light: 'bg-light'
+    dark: 'bg-dark text-white'
+    primary: 'bg-primary text-white'
+    image: 'text-white'
+  spacing_classes:
+    sm: 'dg-space-sm'
+    md: 'dg-space-md'
+    lg: 'dg-space-lg'
+  width_classes:
+    default: 'container'
+    narrow: 'container dg-narrow'
+    full: 'container-fluid px-0'

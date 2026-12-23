@@ -1,0 +1,56 @@
+// Brand tokens: set before Bootstrap loads, mirrored as CSS custom properties.
+$dg-green: #00693e;
+$dg-deep: #0c3b29;
+$dg-sky: #cbe4ec;
+$dg-lamp: #ffc83d;
+$dg-mint: #e9f2ec;
+$dg-asphalt: #26332e;
+$dg-ink: #1b2b25;
+$dg-muted: #44564e;
+$dg-line: #5b6f66;
+
+$primary: $dg-green;
+$dark: $dg-deep;
+$light: $dg-mint;
+$danger: #a3281e;
+$body-color: $dg-ink;
+$body-secondary-color: $dg-muted;
+$link-color: $dg-green;
+$link-hover-color: $dg-deep;
+$font-family-sans-serif: 'Overpass Variable', 'Segoe UI', system-ui, sans-serif;
+$font-size-base: 1.125rem;
+$line-height-base: 1.6;
+$headings-color: $dg-deep;
+$enable-rounded: false;
+$grid-gutter-width: 1.5rem;
+$container-max-widths: (sm: 540px, md: 720px, lg: 960px, xl: 1140px, xxl: 1320px);
+
+$input-border-width: 2px;
+$input-border-color: $dg-line;
+$input-focus-border-color: $dg-green;
+$input-padding-y: .5rem;
+$input-padding-x: .875rem;
+$form-label-font-weight: 700;
+$form-label-margin-bottom: .375rem;
+$form-text-font-size: 1rem;
+$form-text-color: $dg-muted;
+$form-check-input-width: 1.25em;
+$form-check-min-height: 1.75rem;
+$form-check-input-border: 2px solid $dg-line;
+$btn-border-width: 2px;
+$btn-font-weight: 700;
+$btn-padding-y: .625rem;
+$btn-padding-x: 1.25rem;
+$breadcrumb-font-size: 1rem;
+$breadcrumb-active-color: $dg-muted;
+$navbar-light-color: $dg-ink;
+$navbar-light-hover-color: $dg-green;
+$navbar-light-active-color: $dg-green;
+
+:root {
+  --dg-green: #{$dg-green};
+  --dg-deep: #{$dg-deep};
+  --dg-sky: #{$dg-sky};
+  --dg-lamp: #{$dg-lamp};
+  --dg-mint: #{$dg-mint};
+}

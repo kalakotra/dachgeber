@@ -1,0 +1,99 @@
+{
+    "name": "kalakotra/dachgeber",
+    "type": "silverstripe-recipe",
+    "description": "DACHGEBER – Website und Mitgliederportal",
+    "license": "BSD-3-Clause",
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/you-will-like-it/silverstripe-elements"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "silverstripe/recipe-plugin": "^2.1",
+        "silverstripe/vendor-plugin": "^3.0",
+        "silverstripe/recipe-cms": "^6.3",
+        "silverstripe/startup-theme": "^1.0.12",
+        "silverstripe/login-forms": "^6.2",
+        "silverstripe/htmleditor-tinymce": "^1.1",
+        "ext-intl": "*",
+        "ext-json": "*",
+        "ext-mbstring": "*",
+        "silverstripe/linkfield": "^5.2",
+        "silverstripe/userforms": "^7.1",
+        "dnadesign/silverstripe-elemental": "^6.2",
+        "symbiote/silverstripe-gridfieldextensions": "^5.2",
+        "unclecheese/display-logic": "^4.0",
+        "bummzack/sortablefile": "^3.0",
+        "wilr/silverstripe-googlesitemaps": "^4.1",
+        "guzzlehttp/guzzle": "^7.16",
+        "youwilllikeit/silverstripe-elements": "^2.0",
+        "dorsetdigital/silverstripe-schema-manager": "^2.2",
+        "atwx/silverstripe-vitehelper": "^1.6",
+        "mpdf/mpdf": "^8.3",
+        "dnadesign/silverstripe-elemental-userforms": "^5.1",
+        "silverstripe/redirectedurls": "^4.1",
+        "digitick/sepa-xml": "^3.2",
+        "ext-sodium": "*",
+        "ext-zip": "*"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.3",
+        "silverstripe/sqlite3": "^4.0"
+    },
+    "extra": {
+        "project-files": [
+            "app/_config/*",
+            ".env.example",
+            ".graphql-generated/*"
+        ],
+        "public-files": [
+            "assets/*",
+            "favicon.ico"
+        ],
+        "project-files-installed": [
+            ".htaccess",
+            "app/.htaccess",
+            "app/_config/mimevalidator.yml",
+            "app/_config/mysite.yml",
+            "app/src/Page.php",
+            "app/src/PageController.php"
+        ],
+        "public-files-installed": [
+            ".htaccess",
+            "index.php",
+            "web.config"
+        ],
+        "expose": [
+            "app/client/dist",
+            "themes/dachgeber/images"
+        ]
+    },
+    "scripts": {
+        "build-assets": [
+            "npm ci",
+            "npm run build"
+        ]
+    },
+    "config": {
+        "process-timeout": 600,
+        "allow-plugins": {
+            "composer/installers": true,
+            "silverstripe/recipe-plugin": true,
+            "silverstripe/vendor-plugin": true
+        }
+    },
+    "prefer-stable": true,
+    "minimum-stability": "dev",
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "App\\Tests\\": "app/tests/"
+        }
+    }
+}

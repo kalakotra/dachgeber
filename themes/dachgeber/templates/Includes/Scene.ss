@@ -1,0 +1,12 @@
+<svg class="dg-scene" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+<path fill="#A9D0DB" d="M0 300 90 210l90 90 70-120 110 120 80-70 80 70 100-140 120 140 90-80 90 80 110-120 100 120 90-90 100 90 120-60v160H0z"/>
+<path fill="#fff" d="M20 352V214l84-74 84 74v138zM380 352V236h190v116zM1072 352V150l62-86 62 86v202z"/>
+<path fill="#00693E" d="M214 352V170l70-96 70 96v182zM362 240l42-72h142l42 72zM1222 352V226l96-82 96 82v126z"/>
+<path fill="#0C3B29" d="M4 226 104 132l100 94-10 10-90-82-90 82zM200 180 284 60l84 120-12 8-72-102-72 102zM860 352V200l92-80 92 80v152zM1058 160l76-110 76 110-12 8-64-92-64 92zM1204 238l114-104 114 104-11 11-103-94-103 94z"/>
+<path fill="#00693E" d="m842 212 110-102 110 102-11 11-99-91-99 91z"/>
+<path fill="#FFC83D" d="M56 236h34v42H56zM118 236h34v42h-34zM88 186h32v26H88zM246 176h30v40h-30zM292 176h30v40h-30zM246 244h30v40h-30zM268 116h32v32h-32zM406 262h40v36h-40zM500 262h40v36h-40zM890 222h40v46h-40zM974 222h40v46h-40zM934 158h36v32h-36zM1100 166h28v38h-28zM1140 166h28v38h-28zM1100 232h28v38h-28zM1140 232h28v38h-28zM1252 244h42v40h-42zM1342 244h42v40h-42zM1300 184h36v30h-36z"/>
+<path fill="#0C3B29" d="M90 300h30v52H90zM292 304h32v48h-32zM458 292h34v60h-34zM1120 298h30v54h-30z"/><path fill="#CBE4EC" d="M936 292h34v60h-34zM1302 296h34v56h-34z"/>
+<path fill="#7FB58E" d="M590 352q130-34 260 0zM0 346h1440v12H0z"/><path fill="#FFC83D" d="m612 350 60-82 60 82z"/><path fill="#0C3B29" d="m672 268 18 82h-36z"/>
+<path fill="#26332E" d="M0 356h1440v44H0z"/><path stroke="#fff" stroke-width="4" stroke-dasharray="44 34" d="M0 386h1440"/>
+<g fill="none" stroke="#1B2B25" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 -20)"><path fill="#FFC83D" d="M740 306h34v34h-34zM838 312h26v28h-26z"/><circle cx="758" cy="346" r="28"/><circle cx="852" cy="346" r="28"/><path d="m758 346 24-46h52l18 46M782 300l24 46h-48M806 346l28-46-6-16h18M782 300l-4-12M768 286h22M740 300h30"/></g>
+</svg>

@@ -1,0 +1,59 @@
+---
+Name: app
+---
+SilverStripe\View\SSViewer:
+  themes:
+    - 'dachgeber'
+    - '$default'
+
+Atwx\ViteHelper\Helper\ViteHelper:
+  editor_css: 'app/client/src/scss/editor.scss'
+
+SilverStripe\Control\Director:
+  rules:
+    'robots.txt': App\Support\RobotsController
+
+# Navigation files of an edition
+SilverStripe\Assets\File:
+  allowed_extensions:
+    - gpx
+    - kmz
+
+SilverStripe\Security\Security:
+  default_login_dest: 'mitglieder'
+---
+Name: app-locale
+---
+SilverStripe\i18n\i18n:
+  default_locale: de_DE
+---
+Name: app-services
+---
+SilverStripe\Core\Injector\Injector:
+  App\Directory\Geocoder:
+    class: App\Directory\NominatimGeocoder
+  Psr\SimpleCache\CacheInterface.dgGeo:
+    factory: SilverStripe\Core\Cache\CacheFactory
+    constructor:
+      namespace: 'dgGeo'
+  Psr\SimpleCache\CacheInterface.dgRegions:
+    factory: SilverStripe\Core\Cache\CacheFactory
+    constructor:
+      namespace: 'dgRegions'
+---
+Name: app-extensions
+---
+SilverStripe\SiteConfig\SiteConfig:
+  extensions:
+    - App\Extensions\SiteConfigExtension
+SilverStripe\UserForms\Form\UserForm:
+  extensions:
+    - App\Extensions\SpamTrapExtension
+---
+Name: app-login
+Before: '#login-forms'
+---
+# Login pages in the look of the site; everything not overridden falls back to login-forms.
+SilverStripe\LoginForms\EnablerExtension:
+  login_themes:
+    - 'dachgeber-login'
